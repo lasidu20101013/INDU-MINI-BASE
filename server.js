@@ -724,6 +724,7 @@ function startServer() {
   });
 
   app.get(['/', '/terms', '/privacy', '/faq', '/commands', '/pair'], (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
   });
 
