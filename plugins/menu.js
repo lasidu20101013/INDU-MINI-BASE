@@ -73,7 +73,7 @@ async ({ m, args, prefix, send, config: cfg }) => {
   // Plain text menu only — no interactive buttons.
   // Users pick a category by replying with a number (e.g. 10) or
   // typing `.menu 10`. The reply-number path is handled in handler.js.
-  const sent = await send({ image: { url: 'https://i.ibb.co/67Drpkb6/186608.png' }, caption: withFooter(text) });
+  const sent = await send({ image: { url: config.MENU_LOGO || config.LOGO }, caption: withFooter(text) });
   if (!Number.isInteger(selected) || selected < 1 || selected > keys.length) {
     menuState.remember(sent?.key?.id, categoryTexts, prefix);
   }
