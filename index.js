@@ -7,9 +7,6 @@
  */
 process.env.TZ = process.env.TZ || 'Asia/Colombo';
 
-/* --- VPS-only deployment lock (must run before anything else) --- */
-require('./lib/vpslock').enforceVpsOnly();
-
 const path = require('path');
 const config = require('./config');
 const db = require('./lib/database');
