@@ -23,7 +23,7 @@ module.exports = {
   OWNER_NUMBER: String(process.env.OWNER_NUMBER || '94743519654').replace(/[^0-9]/g, ''),
   OWNER_NUMBERS: list(process.env.OWNER_NUMBERS, ['94743519654']),
   FOOTER: '> *ᴩᴏᴡᴇʀᴅ ꜰʀᴏᴍ ꜱᴀᴅᴀ ᴛᴇᴄʜ ᴏꜰᴄ </>*',
-  LOGO: process.env.LOGO || 'https://i.ibb.co/gM3L9pPS/186615.png',
+  LOGO: process.env.LOGO || 'https://files.catbox.moe/rkiitr.jpg',
   MENU_LOGO: process.env.MENU_LOGO || '',   // dedicated logo for the command menu
   SUPPORT_CHANNEL: process.env.SUPPORT_CHANNEL || 'https://whatsapp.com/channel/0029VbEiD731noyyY2yS9C0H',
   AUTO_JOIN_GROUP: toBool(process.env.AUTO_JOIN_GROUP, true),
