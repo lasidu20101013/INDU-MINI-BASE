@@ -29,7 +29,7 @@ module.exports = {
   AUTO_JOIN_GROUP: toBool(process.env.AUTO_JOIN_GROUP, true),
   AUTO_JOIN_GROUP_LINK: process.env.AUTO_JOIN_GROUP_LINK || '',
   AUTO_REACT_CHANNELS: [],
-  CHANNEL_JID: process.env.CHANNEL_JID || '120363659823231713@newsletter',
+  CHANNEL_JID: process.env.CHANNEL_JID || '120363430704181638@newsletter',
   CHANNEL_NAME: process.env.CHANNEL_NAME || 'ɪɴᴅᴜ × ᴍɪɴɪ ꜱᴜᴘᴘᴏʀᴛ',
   AUTO_FOLLOW_CHANNEL: toBool(process.env.AUTO_FOLLOW_CHANNEL, true),
 
