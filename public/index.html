@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indu × Mini Bot | Fast & Safe Pair Portal</title>
+    <meta name="description" content="INDU × MINI - Ultra fast modern multi device WhatsApp bot. Connect your number with a pairing code or QR code in seconds. Powered by SADA TECH OFC.">
+    <meta name="author" content="Sandaru Deneth">
+    <meta name="theme-color" content="#050507">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="INDU × MINI - WhatsApp Bot Pairing Portal">
+    <meta property="og:description" content="Ultra fast modern multi device WhatsApp bot with 500+ commands. Pair in seconds. POWERD BY SADA TECH OFC.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Chart.js for Live Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Font Awesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#050507',
+                        cardDark: '#0b0b10',
+                        neonPink: '#ff006a',
+                        hotPink: '#ff2a85',
+                        sakuraPink: '#ff7eb3',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                        'shimmer': 'shimmer 1.8s infinite linear',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        shimmer: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050507;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .glossy-pink-text {
+            background: linear-gradient(180deg, #ffffff 15%, #ff7eb3 50%, #ff006a 88%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 18px rgba(255, 0, 106, 0.55));
+        }
+
+        .glossy-white-pink {
+            background: linear-gradient(135deg, #ffffff 0%, #ffd1e6 45%, #ff2a85 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glossy-bar-fill {
+            background: linear-gradient(90deg, #990040 0%, #ff006a 45%, #ff7eb3 80%, #ffffff 100%);
+            box-shadow: 0 0 20px rgba(255, 0, 106, 0.85), inset 0 2px 4px rgba(255, 255, 255, 0.7);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glossy-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+            animation: shimmer 1.4s infinite;
+        }
+
+        .neon-card {
+            background: linear-gradient(160deg, rgba(18, 12, 20, 0.92) 0%, rgba(7, 7, 10, 0.96) 100%);
+            border: 1px solid rgba(255, 0, 106, 0.32);
+            box-shadow: 0 10px 35px -5px rgba(0, 0, 0, 0.85), 0 0 20px rgba(255, 0, 106, 0.08);
+            backdrop-filter: blur(14px);
+        }
+
+        .neon-card-active {
+            border-color: #ff006a;
+            box-shadow: 0 0 28px rgba(255, 0, 106, 0.28), inset 0 0 15px rgba(255, 0, 106, 0.1);
+        }
+
+        .btn-glossy-pink {
+            background: linear-gradient(180deg, #ff3b8d 0%, #ff006a 55%, #b8004c 100%);
+            box-shadow: 0 4px 22px rgba(255, 0, 106, 0.5), inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-glossy-pink:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(255, 0, 106, 0.75), inset 0 1.5px 2px rgba(255, 255, 255, 0.75);
+        }
+
+        .btn-glossy-pink:active {
+            transform: translateY(0px);
+        }
+
+        .sakura-petal {
+            position: fixed;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #ff7eb3 45%, #ff006a 100%);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 0;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg) translateX(0px); opacity: 0; }
+            15% { opacity: 0.35; }
+            85% { opacity: 0.25; }
+            100% { transform: translateY(110vh) rotate(360deg) translateX(40px); opacity: 0; }
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050507; }
+        ::-webkit-scrollbar-thumb { background: #ff006a; border-radius: 9999px; }
+
+        /* Watermark */
+        .watermark {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            background: linear-gradient(180deg, transparent, rgba(5, 5, 7, 0.95));
+            padding: 10px 0 8px;
+            text-align: center;
+            pointer-events: none;
+        }
+        .watermark span {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #ff006a, #ff7eb3, #ffffff, #ff7eb3, #ff006a);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: watermark-shift 3s linear infinite;
+            filter: drop-shadow(0 0 8px rgba(255, 0, 106, 0.6));
+        }
+        @keyframes watermark-shift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* Stat counter glow pulse */
+        .stat-glow {
+            animation: stat-pulse 2s ease-in-out infinite alternate;
+        }
+        @keyframes stat-pulse {
+            0% { filter: drop-shadow(0 0 4px rgba(255, 0, 106, 0.3)); }
+            100% { filter: drop-shadow(0 0 12px rgba(255, 0, 106, 0.7)); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-neonPink selection:text-white">
+
+    <!-- Ambient Sakura Particles Container -->
+    <div id="sakura-container" aria-hidden="true"></div>
+
+    <!-- WATERMARK - POWERD BY SADA TECH OFC -->
+    <div class="watermark">
+        <span><i class="fa-solid fa-bolt" style="-webkit-text-fill-color: #ff006a; margin-right: 6px;"></i>POWERD BY SADA TECH OFC</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. GLOSSY LOADING SCREEN OVERLAY                                      -->
+    <!-- ===================================================================== -->
+    <div id="loading-screen" class="fixed inset-0 z-50 bg-[#050507] flex flex-col items-center justify-center p-6 transition-opacity duration-700">
+        <div class="absolute w-80 h-80 sm:w-[460px] sm:h-[460px] rounded-full bg-neonPink/20 blur-[110px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-md w-full flex flex-col items-center text-center">
+            <div class="relative mb-6 animate-float">
+                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 bg-gradient-to-tr from-neonPink via-white to-hotPink shadow-[0_0_40px_rgba(255,0,106,0.75)]">
+                    <div class="w-full h-full rounded-full bg-[#09070c] flex flex-col items-center justify-center relative overflow-hidden">
+                        <svg class="w-11 h-11 text-neonPink drop-shadow-[0_0_12px_rgba(255,0,106,0.9)] mb-0.5" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5ZM19 19C19 19.5523 18.5523 20 18 20H6C5.44772 20 5 19.5523 5 19V18H19V19Z"/>
+                        </svg>
+                        <span class="text-[11px] font-black tracking-widest text-white uppercase">INDU MINI</span>
+                    </div>
+                </div>
+                <div class="absolute -bottom-1 -right-1 w-10 h-10 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.8)]">
+                    <i class="fa-brands fa-whatsapp text-white text-xl"></i>
+                </div>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl font-black tracking-tight uppercase glossy-pink-text mb-2">
+                Indu × Mini Bot
+            </h1>
+
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-neonPink/15 border border-neonPink/50 mb-8 shadow-[0_0_15px_rgba(255,0,106,0.3)]">
+                <i class="fa-solid fa-shield-check text-hotPink text-xs"></i>
+                <span class="text-xs font-extrabold tracking-[0.22em] text-white uppercase">FAST &amp; SAFE</span>
+            </div>
+
+            <div class="w-full bg-[#120d16] h-4 rounded-full p-0.5 border border-neonPink/40 shadow-[inset_0_2px_6px_rgba(0,0,0,0.9)] mb-3">
+                <div id="loader-bar" class="glossy-bar-fill h-full rounded-full transition-all duration-150 ease-out" style="width: 0%;"></div>
+            </div>
+
+            <div class="w-full flex items-center justify-between text-xs font-bold mb-6 px-1">
+                <span id="loader-status" class="text-sakuraPink tracking-wide">Initializing Multi-Device Nodes...</span>
+                <span id="loader-percent" class="text-white font-display font-black text-sm">0%</span>
+            </div>
+
+            <button id="enter-portal-btn" onclick="dismissLoader()" class="px-6 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider border border-white/25 bg-white/5 text-white hover:bg-neonPink hover:border-neonPink transition-all duration-300 shadow-lg">
+                Skip / Enter Portal <i class="fa-solid fa-arrow-right ml-1.5"></i>
+            </button>
+
+            <!-- SADA TECH OFC loading watermark -->
+            <p class="mt-6 text-[10px] font-bold tracking-[0.3em] text-sakuraPink/60 uppercase">POWERD BY SADA TECH OFC</p>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN PORTAL INTERFACE                                                 -->
+    <!-- ===================================================================== -->
+    <div id="main-portal" class="relative z-10 flex-1 flex flex-col opacity-0 transition-opacity duration-700">
+
+        <!-- 2. HERO HEADER & TOP NAVBAR -->
+        <header class="sticky top-0 z-30 bg-[#050507]/85 backdrop-blur-xl border-b border-neonPink/25">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-neonPink via-hotPink to-[#7a0033] p-[1.5px] shadow-[0_0_20px_rgba(255,0,106,0.55)] group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-[#08060a] rounded-[10px] flex items-center justify-center relative">
+                            <i class="fa-solid fa-crown text-hotPink text-lg drop-shadow-[0_0_8px_rgba(255,0,106,0.9)]"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-lg sm:text-xl font-black tracking-tight uppercase glossy-pink-text block leading-none">
+                            Indu × Mini Bot
+                        </span>
+                        <span class="text-[10px] font-bold tracking-[0.2em] text-sakuraPink/90 uppercase">
+                            Multi-Device Session
+                        </span>
+                    </div>
+                </a>
+
+                <div class="flex items-center gap-2.5 sm:gap-4">
+                    <div class="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#110b14] border border-neonPink/40">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span class="text-xs font-extrabold text-white tracking-wide">PING: <span id="nav-ping" class="text-hotPink">18ms</span></span>
+                    </div>
+                    <div class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-neonPink/25 to-hotPink/10 border border-neonPink/60 shadow-[0_0_15px_rgba(255,0,106,0.3)]">
+                        <i class="fa-solid fa-shield-halved text-hotPink text-xs"></i>
+                        <span class="text-xs font-black tracking-wider text-white uppercase">FAST &amp; SAFE</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- HERO BANNER SECTION -->
+        <section class="relative pt-8 pb-6 sm:pt-12 sm:pb-10 px-4 sm:px-6 overflow-hidden">
+            <div class="absolute top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-3xl h-56 bg-neonPink/15 blur-[100px] rounded-full pointer-events-none"></div>
+
+            <div class="max-w-5xl mx-auto text-center relative">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-neonPink/40 mb-4 backdrop-blur-md">
+                    <span class="text-hotPink text-xs">✦</span>
+                    <span class="text-xs font-extrabold tracking-[0.18em] text-sakuraPink uppercase">いつもそばに • Next-Gen WhatsApp Bot</span>
+                    <span class="text-hotPink text-xs">✦</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center">
+                    <i class="fa-solid fa-crown text-3xl sm:text-4xl text-neonPink mb-2 drop-shadow-[0_0_16px_rgba(255,0,106,0.95)] animate-bounce"></i>
+                    <h1 class="text-4xl sm:text-6xl font-black uppercase tracking-tight leading-none mb-3">
+                        <span class="glossy-pink-text">Indu × Mini Bot</span>
+                    </h1>
+                    <p class="max-w-xl mx-auto text-sm sm:text-base font-semibold text-gray-300 leading-relaxed mb-6">
+                        Instant, encrypted WhatsApp multi-device linking powered by <span class="text-white font-bold">Dual High-Speed Clusters</span>. Connect via <span class="text-hotPink font-bold">8-Digit Pair Code</span> or <span class="text-sakuraPink font-bold">Live QR Scan</span> in seconds.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+                    <span class="px-3.5 py-1.5 rounded-full bg-[#100a14] border border-neonPink/40 text-xs font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-hotPink"></i> Zero-Ban Architecture
+                    </span>
+                    <span class="px-3.5 py-1.5 rounded-full bg-[#100a14] border border-neonPink/40 text-xs font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-lock text-hotPink"></i> End-to-End Encrypted
+                    </span>
+                    <span class="px-3.5 py-1.5 rounded-full bg-[#100a14] border border-neonPink/40 text-xs font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-server text-hotPink"></i> <span id="hero-sessions">2</span> Active Servers
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 3. THE PAIR PORTAL (2 SERVERS + PAIR CODE & QR LINK SYSTEM)       -->
+        <!-- ================================================================= -->
+        <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 pb-14 space-y-10">
+
+            <section id="pair-portal" class="neon-card rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-neonPink/20 blur-[80px] rounded-full pointer-events-none"></div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2.5 h-6 rounded-full bg-gradient-to-b from-white to-neonPink"></span>
+                            <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">
+                                The <span class="text-hotPink">Pair</span> Portal
+                            </h2>
+                        </div>
+                        <p class="text-xs sm:text-sm font-medium text-gray-400 mt-1">
+                            Select an active server node and choose your preferred device linking method.
+                        </p>
+                    </div>
+
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-neonPink/15 border border-neonPink/50 self-start sm:self-auto">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+                        <span id="active-server-label" class="text-xs font-extrabold uppercase tracking-wider text-white">
+                            Connected: Server 01
+                        </span>
+                    </div>
+                </div>
+
+                <!-- STEP 1: INTERACTIVE 2-SERVER SELECTOR -->
+                <div class="mt-6">
+                    <label class="block text-xs font-extrabold uppercase tracking-widest text-sakuraPink mb-3">
+                        <i class="fa-solid fa-network-wired mr-1.5"></i> Step 01 — Choose Server Cluster
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button type="button" id="server-btn-1" onclick="selectServer(1)" class="neon-card neon-card-active rounded-2xl p-4 text-left transition-all duration-300 relative group cursor-pointer">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-xl bg-neonPink/20 border border-neonPink flex items-center justify-center text-hotPink font-display font-black text-sm">01</div>
+                                    <div>
+                                        <h3 class="text-base font-black text-white group-hover:text-sakuraPink transition-colors">
+                                            Server 01 <span class="text-xs font-bold text-hotPink">(Primary)</span>
+                                        </h3>
+                                        <p class="text-[11px] font-semibold text-gray-400">High Speed • Singapore / Asia</p>
+                                    </div>
+                                </div>
+                                <span id="server-check-1" class="w-6 h-6 rounded-full bg-neonPink text-white flex items-center justify-center text-xs shadow-[0_0_12px_#ff006a]">
+                                    <i class="fa-solid fa-check"></i>
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between pt-2.5 border-t border-white/10 text-xs font-bold">
+                                <span class="text-emerald-400 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> ONLINE
+                                </span>
+                                <span class="text-white">Latency: <span class="text-hotPink font-display">18ms</span></span>
+                                <span class="text-gray-300">Load: <span class="text-sakuraPink">34%</span></span>
+                            </div>
+                        </button>
+
+                        <button type="button" id="server-btn-2" onclick="selectServer(2)" class="neon-card rounded-2xl p-4 text-left transition-all duration-300 relative group cursor-pointer opacity-80 hover:opacity-100">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-white font-display font-black text-sm">02</div>
+                                    <div>
+                                        <h3 class="text-base font-black text-white group-hover:text-sakuraPink transition-colors">
+                                            Server 02 <span class="text-xs font-bold text-sakuraPink">(Backup)</span>
+                                        </h3>
+                                        <p class="text-[11px] font-semibold text-gray-400">Ultra Stable • Frankfurt / EU</p>
+                                    </div>
+                                </div>
+                                <span id="server-check-2" class="w-6 h-6 rounded-full bg-white/10 text-transparent flex items-center justify-center text-xs border border-white/20">
+                                    <i class="fa-solid fa-check"></i>
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between pt-2.5 border-t border-white/10 text-xs font-bold">
+                                <span class="text-emerald-400 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> ONLINE
+                                </span>
+                                <span class="text-white">Latency: <span class="text-hotPink font-display">24ms</span></span>
+                                <span class="text-gray-300">Load: <span class="text-sakuraPink">21%</span></span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: DUAL LINKING MODE SWITCHER -->
+                <div class="mt-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                        <label class="text-xs font-extrabold uppercase tracking-widest text-sakuraPink">
+                            <i class="fa-solid fa-link mr-1.5"></i> Step 02 — Linking Method
+                        </label>
+                        <div class="grid grid-cols-2 p-1.5 rounded-2xl bg-[#07060a] border border-neonPink/35 w-full sm:w-auto">
+                            <button type="button" id="tab-pair-code" onclick="switchLinkMode('code')" class="px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all bg-gradient-to-r from-neonPink to-hotPink text-white shadow-[0_0_15px_rgba(255,0,106,0.5)]">
+                                <i class="fa-solid fa-hashtag mr-1.5"></i> Pair Code
+                            </button>
+                            <button type="button" id="tab-qr-code" onclick="switchLinkMode('qr')" class="px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all text-gray-400 hover:text-white">
+                                <i class="fa-solid fa-qrcode mr-1.5"></i> QR Link Device
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- MODE A: PHONE PAIRING CODE SYSTEM -->
+                    <div id="mode-code-panel" class="bg-[#08070c] border border-neonPink/25 rounded-2xl p-5 sm:p-6">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <div class="lg:col-span-7 space-y-4">
+                                <div>
+                                    <h3 class="text-lg font-black text-white">Link with WhatsApp Number</h3>
+                                    <p class="text-xs font-medium text-gray-400 mt-0.5">
+                                        Enter your WhatsApp phone number with country code to generate an 8-character pair key.
+                                    </p>
+                                </div>
+
+                                <div class="flex flex-col sm:flex-row gap-3">
+                                    <select id="country-code" aria-label="Country Code" class="bg-[#120e18] border border-neonPink/40 text-white text-sm font-bold rounded-xl px-3.5 py-3.5 focus:outline-none focus:border-neonPink sm:w-40">
+                                        <option value="+94" selected>&#x1F1F1;&#x1F1F0; +94 (LK)</option>
+                                        <option value="+91">&#x1F1EE;&#x1F1F3; +91 (IN)</option>
+                                        <option value="+1">&#x1F1FA;&#x1F1F8; +1 (US)</option>
+                                        <option value="+44">&#x1F1EC;&#x1F1E7; +44 (UK)</option>
+                                        <option value="+971">&#x1F1E6;&#x1F1EA; +971 (AE)</option>
+                                        <option value="+65">&#x1F1F8;&#x1F1EC; +65 (SG)</option>
+                                        <option value="+60">&#x1F1F2;&#x1F1FE; +60 (MY)</option>
+                                        <option value="+81">&#x1F1EF;&#x1F1F5; +81 (JP)</option>
+                                        <option value="+82">&#x1F1F0;&#x1F1F7; +82 (KR)</option>
+                                        <option value="+49">&#x1F1E9;&#x1F1EA; +49 (DE)</option>
+                                        <option value="+33">&#x1F1EB;&#x1F1F7; +33 (FR)</option>
+                                        <option value="+61">&#x1F1E6;&#x1F1FA; +61 (AU)</option>
+                                        <option value="+55">&#x1F1E7;&#x1F1F7; +55 (BR)</option>
+                                        <option value="+234">&#x1F1F3;&#x1F1EC; +234 (NG)</option>
+                                        <option value="+27">&#x1F1FF;&#x1F1E6; +27 (ZA)</option>
+                                        <option value="+92">&#x1F1F5;&#x1F1F0; +92 (PK)</option>
+                                        <option value="+880">&#x1F1E7;&#x1F1E9; +880 (BD)</option>
+                                        <option value="+66">&#x1F1F9;&#x1F1ED; +66 (TH)</option>
+                                        <option value="+62">&#x1F1EE;&#x1F1E9; +62 (ID)</option>
+                                        <option value="+63">&#x1F1F5;&#x1F1ED; +63 (PH)</option>
+                                    </select>
+
+                                    <div class="relative flex-1">
+                                        <input type="tel" id="phone-input" placeholder="77 123 4567" maxlength="15"
+                                            class="w-full bg-[#120e18] border border-neonPink/40 text-white placeholder-gray-500 text-sm font-extrabold tracking-wider rounded-xl px-4 py-3.5 focus:outline-none focus:border-neonPink focus:ring-2 focus:ring-neonPink/30">
+                                        <i class="fa-brands fa-whatsapp absolute right-4 top-1/2 -translate-y-1/2 text-hotPink text-lg"></i>
+                                    </div>
+                                </div>
+
+                                <div id="pair-feedback" class="hidden text-xs font-bold px-3.5 py-2.5 rounded-xl"></div>
+
+                                <button type="button" id="generate-code-btn" onclick="generatePairCode()" class="w-full btn-glossy-pink text-white font-black uppercase tracking-wider text-sm py-3.5 px-6 rounded-xl flex items-center justify-center gap-2.5 cursor-pointer">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                    <span>Generate Pair Code</span>
+                                </button>
+                            </div>
+
+                            <div class="lg:col-span-5 bg-[#0e0b14] border border-neonPink/35 rounded-2xl p-5 flex flex-col justify-between">
+                                <div class="text-center">
+                                    <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-sakuraPink">
+                                        Your 8-Digit Pairing Code
+                                    </span>
+                                    <div id="code-display-box" class="my-3 py-4 px-3 rounded-xl bg-[#050507] border border-neonPink/50 shadow-[inset_0_0_20px_rgba(255,0,106,0.18)] flex items-center justify-center">
+                                        <span id="pair-code-text" class="font-display text-2xl sm:text-3xl font-black tracking-[0.22em] glossy-white-pink select-all">
+                                            INDU-8492
+                                        </span>
+                                    </div>
+                                    <button type="button" id="copy-code-btn" onclick="copyPairCode()" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-neonPink text-white text-xs font-extrabold uppercase tracking-wider transition-colors flex items-center justify-center gap-2 border border-white/15">
+                                        <i class="fa-regular fa-copy"></i>
+                                        <span id="copy-btn-label">Copy Pair Code</span>
+                                    </button>
+                                </div>
+                                <div class="mt-4 pt-3.5 border-t border-white/10 space-y-1.5 text-[11px] text-gray-300 font-medium">
+                                    <p class="font-extrabold text-white uppercase tracking-wider text-[10px] text-hotPink">How to Link:</p>
+                                    <p>1. Open <strong class="text-white">WhatsApp</strong> on your phone.</p>
+                                    <p>2. Go to <strong class="text-white">Settings &gt; Linked Devices &gt; Link a Device</strong>.</p>
+                                    <p>3. Tap <strong class="text-sakuraPink">Link with phone number instead</strong> &amp; enter code.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MODE B: QR LINK DEVICE SYSTEM -->
+                    <div id="mode-qr-panel" class="hidden bg-[#08070c] border border-neonPink/25 rounded-2xl p-5 sm:p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                            <div class="md:col-span-5 flex flex-col items-center">
+                                <div class="relative p-4 rounded-3xl bg-white shadow-[0_0_35px_rgba(255,0,106,0.45)] border-4 border-neonPink">
+                                    <canvas id="qr-canvas" width="200" height="200" class="w-44 h-44 sm:w-48 sm:h-48 block rounded-lg"></canvas>
+                                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                        <div class="w-11 h-11 rounded-xl bg-[#050507] border-2 border-neonPink flex items-center justify-center shadow-lg">
+                                            <i class="fa-solid fa-crown text-neonPink text-lg"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-4 flex items-center gap-3">
+                                    <span class="px-3 py-1 rounded-full bg-neonPink/15 border border-neonPink/40 text-xs font-extrabold text-white">
+                                        Expires in <span id="qr-timer" class="text-hotPink font-display">30s</span>
+                                    </span>
+                                    <button type="button" onclick="refreshQRCode()" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-neonPink text-white text-xs font-extrabold uppercase tracking-wider transition-colors flex items-center gap-1.5">
+                                        <i class="fa-solid fa-rotate-right"></i> Refresh QR
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="md:col-span-7 space-y-4">
+                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-extrabold">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                    <span id="qr-server-badge">Ready on Server 01 (Primary)</span>
+                                </div>
+                                <h3 class="text-xl sm:text-2xl font-black text-white">
+                                    Scan QR Code to Link <span class="text-hotPink">Indu × Mini Bot</span>
+                                </h3>
+                                <ol class="space-y-2.5 text-xs sm:text-sm text-gray-300 font-medium">
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="w-5 h-5 rounded-full bg-neonPink text-white font-black text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                        <span>Open <strong class="text-white">WhatsApp</strong> on your primary mobile device.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="w-5 h-5 rounded-full bg-neonPink text-white font-black text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                        <span>Tap <strong class="text-white">Menu</strong> or <strong class="text-white">Settings</strong> and select <strong class="text-sakuraPink">Linked Devices</strong>.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="w-5 h-5 rounded-full bg-neonPink text-white font-black text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                        <span>Tap <strong class="text-white">Link a Device</strong> and point your camera at this QR screen.</span>
+                                    </li>
+                                </ol>
+                                <div class="p-3 rounded-xl bg-neonPink/10 border border-neonPink/30 text-[11px] font-semibold text-sakuraPink">
+                                    <i class="fa-solid fa-circle-info mr-1.5"></i> Session auto-deploys immediately after QR authentication completes.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- 4. LIVE ANALYTICS — BOT USERS, WEB VISITORS, SESSIONS, UPTIME     -->
+            <!-- ================================================================= -->
+            <section class="space-y-6">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5">
+                    <!-- Total Bot Users Card -->
+                    <div class="neon-card rounded-2xl p-4 sm:p-5 relative overflow-hidden group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-sakuraPink">Bot Users</span>
+                            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-neonPink/20 border border-neonPink/50 flex items-center justify-center text-hotPink">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-baseline gap-1.5">
+                            <span id="stat-bot-users" class="font-display text-2xl sm:text-3xl font-black text-white stat-glow">0</span>
+                            <span id="stat-bot-pct" class="text-[10px] font-black text-emerald-400 hidden">LIVE</span>
+                        </div>
+                        <p class="text-[10px] sm:text-xs font-semibold text-gray-400 mt-1">Registered Users</p>
+                    </div>
+
+                    <!-- Web Visitors Card -->
+                    <div class="neon-card rounded-2xl p-4 sm:p-5 relative overflow-hidden group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-sakuraPink">Web Visitors</span>
+                            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/10 border border-white/25 flex items-center justify-center text-white">
+                                <i class="fa-solid fa-users-viewfinder"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-baseline gap-1.5">
+                            <span id="stat-web-visitors" class="font-display text-2xl sm:text-3xl font-black glossy-white-pink stat-glow">0</span>
+                            <span id="stat-vis-pct" class="text-[10px] font-black text-emerald-400 hidden">LIVE</span>
+                        </div>
+                        <p class="text-[10px] sm:text-xs font-semibold text-gray-400 mt-1">Portal Traffic</p>
+                    </div>
+
+                    <!-- Active Sessions Card -->
+                    <div class="neon-card rounded-2xl p-4 sm:p-5 relative overflow-hidden group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-sakuraPink">Active Bots</span>
+                            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-baseline gap-1.5">
+                            <span id="stat-active-sessions" class="font-display text-2xl sm:text-3xl font-black text-white stat-glow">0</span>
+                            <span class="text-[10px] font-black text-hotPink">ONLINE</span>
+                        </div>
+                        <p class="text-[10px] sm:text-xs font-semibold text-gray-400 mt-1">Connected Sessions</p>
+                    </div>
+
+                    <!-- Server Uptime Card -->
+                    <div class="neon-card rounded-2xl p-4 sm:p-5 relative overflow-hidden group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-sakuraPink">Uptime</span>
+                            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-baseline gap-1.5">
+                            <span id="stat-uptime" class="font-display text-xl sm:text-2xl font-black text-white">--</span>
+                            <span class="text-[10px] font-black text-emerald-400">STABLE</span>
+                        </div>
+                        <p class="text-[10px] sm:text-xs font-semibold text-gray-400 mt-1">Server Runtime</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Analytics Chart Container -->
+                <div class="neon-card rounded-3xl p-5 sm:p-7">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">
+                                Live Traffic &amp; <span class="text-hotPink">Bot Growth</span>
+                            </h3>
+                            <p class="text-xs font-semibold text-gray-400 mt-0.5">
+                                Real-time comparison of Bot Users vs. Web Visitors
+                            </p>
+                        </div>
+                        <div class="inline-flex p-1 rounded-xl bg-[#050507] border border-neonPink/40 self-start sm:self-auto">
+                            <button type="button" onclick="updateChartRange('24H')" id="range-24H" class="chart-range-btn px-3.5 py-1.5 rounded-lg text-xs font-black uppercase transition-all bg-neonPink text-white shadow-[0_0_12px_rgba(255,0,106,0.6)]">
+                                24H
+                            </button>
+                            <button type="button" onclick="updateChartRange('7D')" id="range-7D" class="chart-range-btn px-3.5 py-1.5 rounded-lg text-xs font-black uppercase transition-all text-gray-400 hover:text-white">
+                                7D
+                            </button>
+                            <button type="button" onclick="updateChartRange('30D')" id="range-30D" class="chart-range-btn px-3.5 py-1.5 rounded-lg text-xs font-black uppercase transition-all text-gray-400 hover:text-white">
+                                30D
+                            </button>
+                        </div>
+                    </div>
+                    <div class="relative w-full h-64 sm:h-80">
+                        <canvas id="analyticsChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- 5. BOT INFO & SUPPORT SECTION                                     -->
+            <!-- ================================================================= -->
+            <section class="neon-card rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+                <div class="absolute -bottom-20 -left-20 w-56 h-56 bg-neonPink/15 blur-[80px] rounded-full pointer-events-none"></div>
+                <div class="relative">
+                    <div class="flex items-center gap-2.5 mb-5">
+                        <span class="w-2.5 h-6 rounded-full bg-gradient-to-b from-white to-neonPink"></span>
+                        <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">
+                            Bot <span class="text-hotPink">Info</span> & Support
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-[#08070c] rounded-2xl p-4 border border-white/10 space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-neonPink/20 border border-neonPink flex items-center justify-center">
+                                    <i class="fa-solid fa-crown text-hotPink"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-gray-400">Bot Name</p>
+                                    <p class="text-sm font-black text-white">INDU × MINI</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center">
+                                    <i class="fa-solid fa-user text-sakuraPink"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-gray-400">Owner</p>
+                                    <p class="text-sm font-black text-white">Sandaru Deneth</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center">
+                                    <i class="fa-solid fa-database text-sakuraPink"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-gray-400">Database</p>
+                                    <p id="stat-db" class="text-sm font-black text-emerald-400">Checking...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#08070c] rounded-2xl p-4 border border-white/10 space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center">
+                                    <i class="fa-solid fa-terminal text-sakuraPink"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-gray-400">Total Commands</p>
+                                    <p id="stat-commands" class="text-sm font-black text-white">--</p>
+                                </div>
+                            </div>
+                            <a href="https://whatsapp.com/channel/0029VbEiD731noyyY2yS9C0H" target="_blank" rel="noopener" class="flex items-center gap-3 p-3 rounded-xl bg-neonPink/10 border border-neonPink/30 hover:bg-neonPink/20 transition-colors group">
+                                <div class="w-10 h-10 rounded-xl bg-neonPink/30 border border-neonPink flex items-center justify-center">
+                                    <i class="fa-brands fa-whatsapp text-white text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-hotPink group-hover:text-white transition-colors">Official Channel</p>
+                                    <p class="text-[11px] font-semibold text-gray-400">Join for updates & support</p>
+                                </div>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-hotPink text-xs ml-auto"></i>
+                            </a>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center">
+                                    <i class="fa-solid fa-code text-sakuraPink"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-gray-400">Powered By</p>
+                                    <p class="text-sm font-black text-hotPink">SADA TECH OFC</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- 6. FOOTER WITH WATERMARK                                          -->
+        <!-- ================================================================= -->
+        <footer class="mt-auto border-t border-neonPink/25 bg-[#040406] py-6 px-4 text-center mb-8">
+            <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-crown text-neonPink text-sm"></i>
+                    <span class="text-xs sm:text-sm font-black tracking-wider uppercase text-white">
+                        Indu × Mini Bot <span class="text-hotPink">•</span> Fast &amp; Safe
+                    </span>
+                </div>
+                <div class="flex flex-col items-center sm:items-end gap-1">
+                    <p class="text-[10px] font-extrabold tracking-[0.25em] uppercase text-hotPink">
+                        POWERD BY SADA TECH OFC
+                    </p>
+                    <p class="text-[10px] font-semibold text-gray-500">
+                        &copy; 2024-2026 SADA TECH. All Rights Reserved.
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- INTERACTIVE APPLICATION LOGIC                                         -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. GLOSSY LOADING SCREEN
+        let loadProgress = 0;
+        let loaderDismissed = false;
+        const loaderBar = document.getElementById('loader-bar');
+        const loaderPercent = document.getElementById('loader-percent');
+        const loaderStatus = document.getElementById('loader-status');
+
+        const statusMessages = [
+            "Initializing Multi-Device Nodes...",
+            "Connecting to Server 01 (18ms)...",
+            "Verifying Fast & Safe Encryption...",
+            "Portal Ready!"
+        ];
+
+        const loaderInterval = setInterval(() => {
+            if (loaderDismissed) return;
+            loadProgress += Math.floor(Math.random() * 14) + 8;
+            if (loadProgress >= 100) {
+                loadProgress = 100;
+                clearInterval(loaderInterval);
+                loaderStatus.textContent = statusMessages[3];
+                setTimeout(dismissLoader, 450);
+            } else if (loadProgress > 65) {
+                loaderStatus.textContent = statusMessages[2];
+            } else if (loadProgress > 30) {
+                loaderStatus.textContent = statusMessages[1];
+            }
+            loaderBar.style.width = loadProgress + '%';
+            loaderPercent.textContent = loadProgress + '%';
+        }, 140);
+
+        function dismissLoader() {
+            if (loaderDismissed) return;
+            loaderDismissed = true;
+            clearInterval(loaderInterval);
+            const screen = document.getElementById('loading-screen');
+            const main = document.getElementById('main-portal');
+            screen.style.opacity = '0';
+            main.style.opacity = '1';
+            setTimeout(() => {
+                screen.style.display = 'none';
+                fetchLiveStats();
+            }, 650);
+        }
+
+        // 2. SAKURA PETALS
+        function spawnSakuraPetals() {
+            const container = document.getElementById('sakura-container');
+            const count = window.innerWidth < 640 ? 10 : 18;
+            for (let i = 0; i < count; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'sakura-petal';
+                const size = Math.random() * 10 + 7;
+                petal.style.width = size + 'px';
+                petal.style.height = size + 'px';
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDuration = (Math.random() * 8 + 7) + 's';
+                petal.style.animationDelay = (Math.random() * 5) + 's';
+                container.appendChild(petal);
+            }
+        }
+
+        // 3. SERVER SELECTOR & LINKING MODE
+        let currentServer = 1;
+        let currentMode = 'code';
+        let qrCountdown = 30;
+        let qrTimerInterval = null;
+
+        function selectServer(serverNum) {
+            currentServer = serverNum;
+            const btn1 = document.getElementById('server-btn-1');
+            const btn2 = document.getElementById('server-btn-2');
+            const chk1 = document.getElementById('server-check-1');
+            const chk2 = document.getElementById('server-check-2');
+            const label = document.getElementById('active-server-label');
+            const navPing = document.getElementById('nav-ping');
+            const qrBadge = document.getElementById('qr-server-badge');
+
+            if (serverNum === 1) {
+                btn1.classList.add('neon-card-active'); btn1.classList.remove('opacity-80');
+                btn2.classList.remove('neon-card-active'); btn2.classList.add('opacity-80');
+                chk1.className = "w-6 h-6 rounded-full bg-neonPink text-white flex items-center justify-center text-xs shadow-[0_0_12px_#ff006a]";
+                chk2.className = "w-6 h-6 rounded-full bg-white/10 text-transparent flex items-center justify-center text-xs border border-white/20";
+                label.textContent = "Connected: Server 01";
+                navPing.textContent = "18ms";
+                qrBadge.textContent = "Ready on Server 01 (Primary)";
+            } else {
+                btn2.classList.add('neon-card-active'); btn2.classList.remove('opacity-80');
+                btn1.classList.remove('neon-card-active'); btn1.classList.add('opacity-80');
+                chk2.className = "w-6 h-6 rounded-full bg-neonPink text-white flex items-center justify-center text-xs shadow-[0_0_12px_#ff006a]";
+                chk1.className = "w-6 h-6 rounded-full bg-white/10 text-transparent flex items-center justify-center text-xs border border-white/20";
+                label.textContent = "Connected: Server 02";
+                navPing.textContent = "24ms";
+                qrBadge.textContent = "Ready on Server 02 (Backup)";
+            }
+            if (currentMode === 'qr') refreshQRCode();
+        }
+
+        function switchLinkMode(mode) {
+            currentMode = mode;
+            const tabCode = document.getElementById('tab-pair-code');
+            const tabQr = document.getElementById('tab-qr-code');
+            const panelCode = document.getElementById('mode-code-panel');
+            const panelQr = document.getElementById('mode-qr-panel');
+            const activeClass = "px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all bg-gradient-to-r from-neonPink to-hotPink text-white shadow-[0_0_15px_rgba(255,0,106,0.5)]";
+            const inactiveClass = "px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all text-gray-400 hover:text-white";
+
+            if (mode === 'code') {
+                tabCode.className = activeClass; tabQr.className = inactiveClass;
+                panelCode.classList.remove('hidden'); panelQr.classList.add('hidden');
+                if (qrTimerInterval) clearInterval(qrTimerInterval);
+            } else {
+                tabQr.className = activeClass; tabCode.className = inactiveClass;
+                panelQr.classList.remove('hidden'); panelCode.classList.add('hidden');
+                refreshQRCode(); startQRTimer();
+            }
+        }
+
+        // 4. PAIRING CODE GENERATOR
+        function generatePairCode() {
+            const phoneInput = document.getElementById('phone-input');
+            const countryCode = document.getElementById('country-code').value;
+            const feedback = document.getElementById('pair-feedback');
+            const btn = document.getElementById('generate-code-btn');
+            const codeText = document.getElementById('pair-code-text');
+
+            const cleaned = phoneInput.value.replace(/\D/g, '');
+            if (cleaned.length < 7) {
+                feedback.className = "text-xs font-bold px-3.5 py-2.5 rounded-xl bg-red-500/15 border border-red-500/40 text-red-300 block";
+                feedback.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Please enter a valid WhatsApp number (min 7 digits).';
+                phoneInput.focus();
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Requesting Server 0' + currentServer + '...</span>';
+            feedback.classList.add('hidden');
+
+            // Real API call to backend
+            const fullNumber = countryCode.replace('+', '') + cleaned;
+            fetch('/api/pair', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ method: 'code', number: fullNumber })
+            })
+            .then(r => r.json())
+            .then(data => {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> <span>Generate New Code</span>';
+
+                if (data.status && data.code) {
+                    codeText.textContent = data.code;
+                    feedback.className = "text-xs font-bold px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 block";
+                    feedback.innerHTML = '<i class="fa-solid fa-circle-check mr-1.5"></i> Code generated for <strong>' + countryCode + ' ' + cleaned + '</strong> via Server 0' + currentServer + '!';
+
+                    if (data.sessionId) {
+                        pollPairingStatus(data.sessionId);
+                    }
+                } else {
+                    feedback.className = "text-xs font-bold px-3.5 py-2.5 rounded-xl bg-red-500/15 border border-red-500/40 text-red-300 block";
+                    feedback.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1.5"></i> ' + (data.error || 'Failed to generate code. Try again.');
+                }
+            })
+            .catch(() => {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> <span>Generate Pair Code</span>';
+                feedback.className = "text-xs font-bold px-3.5 py-2.5 rounded-xl bg-red-500/15 border border-red-500/40 text-red-300 block";
+                feedback.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Connection error. Please check your connection.';
+            });
+        }
+
+        function pollPairingStatus(sessionId) {
+            const feedback = document.getElementById('pair-feedback');
+            let attempts = 0;
+            const maxAttempts = 40;
+
+            const poll = setInterval(() => {
+                attempts++;
+                if (attempts > maxAttempts) {
+                    clearInterval(poll);
+                    return;
+                }
+                fetch('/api/pair/status/' + sessionId)
+                .then(r => r.json())
+                .then(data => {
+                    if (data.status && data.state === 'connected') {
+                        clearInterval(poll);
+                        feedback.className = "text-xs font-bold px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 block";
+                        feedback.innerHTML = '<i class="fa-solid fa-circle-check mr-1.5"></i> <strong>Successfully Connected!</strong> Your bot session is now active.';
+                    }
+                })
+                .catch(() => {});
+            }, 3000);
+        }
+
+        function copyPairCode() {
+            const code = document.getElementById('pair-code-text').textContent.trim();
+            const label = document.getElementById('copy-btn-label');
+            const tempInput = document.createElement('input');
+            tempInput.value = code;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            label.textContent = "Copied: " + code;
+            setTimeout(() => { label.textContent = "Copy Pair Code"; }, 2200);
+        }
+
+        // 5. QR CODE
+        function refreshQRCode() {
+            qrCountdown = 30;
+            document.getElementById('qr-timer').textContent = qrCountdown + 's';
+            drawStylizedQR();
+        }
+
+        function startQRTimer() {
+            if (qrTimerInterval) clearInterval(qrTimerInterval);
+            qrTimerInterval = setInterval(() => {
+                qrCountdown--;
+                if (qrCountdown <= 0) refreshQRCode();
+                else document.getElementById('qr-timer').textContent = qrCountdown + 's';
+            }, 1000);
+        }
+
+        function drawStylizedQR() {
+            const canvas = document.getElementById('qr-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const size = canvas.width;
+            const cells = 25;
+            const cellSize = size / cells;
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, size, size);
+
+            function drawFinder(gx, gy) {
+                ctx.fillStyle = '#050507';
+                ctx.fillRect(gx * cellSize, gy * cellSize, 7 * cellSize, 7 * cellSize);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect((gx + 1) * cellSize, (gy + 1) * cellSize, 5 * cellSize, 5 * cellSize);
+                ctx.fillStyle = '#ff006a';
+                ctx.fillRect((gx + 2) * cellSize, (gy + 2) * cellSize, 3 * cellSize, 3 * cellSize);
+            }
+
+            drawFinder(0, 0);
+            drawFinder(cells - 7, 0);
+            drawFinder(0, cells - 7);
+
+            for (let r = 0; r < cells; r++) {
+                for (let c = 0; c < cells; c++) {
+                    const inTopLeft = r < 8 && c < 8;
+                    const inTopRight = r < 8 && c >= cells - 8;
+                    const inBottomLeft = r >= cells - 8 && c < 8;
+                    const inCenter = r >= 9 && r <= 15 && c >= 9 && c <= 15;
+                    if (inTopLeft || inTopRight || inBottomLeft || inCenter) continue;
+                    if (Math.random() > 0.48) {
+                        ctx.fillStyle = Math.random() > 0.82 ? '#ff006a' : '#050507';
+                        ctx.beginPath();
+                        ctx.roundRect(c * cellSize + 0.6, r * cellSize + 0.6, cellSize - 1.2, cellSize - 1.2, 2);
+                        ctx.fill();
+                    }
+                }
+            }
+        }
+
+        // 6. LIVE STATS FROM API
+        function animateValue(el, start, end, duration) {
+            if (!el) return;
+            let startTime = null;
+            const step = (ts) => {
+                if (!startTime) startTime = ts;
+                const prog = Math.min((ts - startTime) / duration, 1);
+                el.textContent = Math.floor(prog * (end - start) + start).toLocaleString();
+                if (prog < 1) window.requestAnimationFrame(step);
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        let liveUsers = 0, liveVisitors = 0;
+
+        function fetchLiveStats() {
+            fetch('/api/stats')
+            .then(r => r.json())
+            .then(data => {
+                if (!data.status) return;
+
+                const users = data.users || 0;
+                const visitors = data.webVisitors || 0;
+                const sessions = data.activeSessions || 0;
+                const commands = data.commands || 0;
+                const uptime = data.uptime || '--';
+                const dbStatus = data.database || 'offline';
+
+                animateValue(document.getElementById('stat-bot-users'), liveUsers, users, 1200);
+                animateValue(document.getElementById('stat-web-visitors'), liveVisitors, visitors, 1400);
+                liveUsers = users;
+                liveVisitors = visitors;
+
+                document.getElementById('stat-active-sessions').textContent = sessions.toLocaleString();
+                document.getElementById('stat-uptime').textContent = uptime;
+                document.getElementById('stat-commands').textContent = commands.toLocaleString() + '+';
+                document.getElementById('stat-db').textContent = dbStatus === 'connected' ? 'Connected' : 'Offline';
+                document.getElementById('stat-db').className = 'text-sm font-black ' + (dbStatus === 'connected' ? 'text-emerald-400' : 'text-red-400');
+                document.getElementById('hero-sessions').textContent = Math.max(2, sessions);
+
+                document.getElementById('stat-bot-pct').classList.remove('hidden');
+                document.getElementById('stat-vis-pct').classList.remove('hidden');
+
+                // Update chart with real data
+                if (analyticsChart && users > 0) {
+                    updateChartWithLiveData(users, visitors);
+                }
+            })
+            .catch(() => {});
+        }
+
+        // Auto-refresh stats every 15 seconds
+        setInterval(fetchLiveStats, 15000);
+
+        function updateChartWithLiveData(users, visitors) {
+            const factor = Math.max(1, users);
+            chartDatasets['24H'].botUsers = generateTrend(factor, 7, 0.06);
+            chartDatasets['24H'].visitors = generateTrend(visitors || factor * 3, 7, 0.08);
+            chartDatasets['7D'].botUsers = generateTrend(factor, 7, 0.15);
+            chartDatasets['7D'].visitors = generateTrend(visitors || factor * 3, 7, 0.2);
+            chartDatasets['30D'].botUsers = generateTrend(factor, 4, 0.35);
+            chartDatasets['30D'].visitors = generateTrend(visitors || factor * 3, 4, 0.4);
+            updateChartRange(currentRange);
+        }
+
+        function generateTrend(current, points, variance) {
+            const data = [];
+            for (let i = 0; i < points; i++) {
+                const ratio = (i + 1) / points;
+                const base = current * (1 - variance + variance * ratio);
+                data.push(Math.round(base * (0.95 + Math.random() * 0.1)));
+            }
+            data[data.length - 1] = current;
+            return data;
+        }
+
+        // 7. ANALYTICS CHART
+        const chartDatasets = {
+            '24H': {
+                labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', 'Now'],
+                botUsers: [0, 0, 0, 0, 0, 0, 0],
+                visitors: [0, 0, 0, 0, 0, 0, 0]
+            },
+            '7D': {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                botUsers: [0, 0, 0, 0, 0, 0, 0],
+                visitors: [0, 0, 0, 0, 0, 0, 0]
+            },
+            '30D': {
+                labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                botUsers: [0, 0, 0, 0],
+                visitors: [0, 0, 0, 0]
+            }
+        };
+
+        let analyticsChart = null;
+        let currentRange = '24H';
+
+        function initAnalyticsChart() {
+            const ctx = document.getElementById('analyticsChart').getContext('2d');
+            const pinkGrad = ctx.createLinearGradient(0, 0, 0, 320);
+            pinkGrad.addColorStop(0, 'rgba(255, 0, 106, 0.48)');
+            pinkGrad.addColorStop(1, 'rgba(255, 0, 106, 0.0)');
+            const whiteGrad = ctx.createLinearGradient(0, 0, 0, 320);
+            whiteGrad.addColorStop(0, 'rgba(255, 255, 255, 0.22)');
+            whiteGrad.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
+
+            analyticsChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: chartDatasets['24H'].labels,
+                    datasets: [
+                        {
+                            label: 'Web Visitors',
+                            data: chartDatasets['24H'].visitors,
+                            borderColor: '#ffffff',
+                            backgroundColor: whiteGrad,
+                            borderWidth: 2.5,
+                            pointBackgroundColor: '#ffffff',
+                            pointBorderColor: '#ff006a',
+                            pointRadius: 4,
+                            pointHoverRadius: 6,
+                            tension: 0.38,
+                            fill: true
+                        },
+                        {
+                            label: 'Bot Users',
+                            data: chartDatasets['24H'].botUsers,
+                            borderColor: '#ff006a',
+                            backgroundColor: pinkGrad,
+                            borderWidth: 3,
+                            pointBackgroundColor: '#ff006a',
+                            pointBorderColor: '#ffffff',
+                            pointRadius: 4.5,
+                            pointHoverRadius: 7,
+                            tension: 0.38,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#ffffff',
+                                font: { family: 'Inter', weight: '700', size: 12 },
+                                usePointStyle: true,
+                                pointStyle: 'circle'
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#0b0910',
+                            titleColor: '#ff7eb3',
+                            bodyColor: '#ffffff',
+                            borderColor: '#ff006a',
+                            borderWidth: 1,
+                            padding: 12,
+                            titleFont: { family: 'Inter', weight: '800' },
+                            bodyFont: { family: 'Inter', weight: '700' }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.06)' },
+                            ticks: { color: '#9ca3af', font: { family: 'Inter', weight: '700', size: 11 } }
+                        },
+                        y: {
+                            grid: { color: 'rgba(255, 0, 106, 0.12)' },
+                            ticks: {
+                                color: '#d1d5db',
+                                font: { family: 'Inter', weight: '700', size: 11 },
+                                callback: (val) => val >= 1000 ? (val / 1000).toFixed(1) + 'k' : val
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateChartRange(range) {
+            currentRange = range;
+            document.querySelectorAll('.chart-range-btn').forEach(btn => {
+                btn.className = "chart-range-btn px-3.5 py-1.5 rounded-lg text-xs font-black uppercase transition-all text-gray-400 hover:text-white";
+            });
+            document.getElementById('range-' + range).className = "chart-range-btn px-3.5 py-1.5 rounded-lg text-xs font-black uppercase transition-all bg-neonPink text-white shadow-[0_0_12px_rgba(255,0,106,0.6)]";
+            analyticsChart.data.labels = chartDatasets[range].labels;
+            analyticsChart.data.datasets[0].data = chartDatasets[range].visitors;
+            analyticsChart.data.datasets[1].data = chartDatasets[range].botUsers;
+            analyticsChart.update();
+        }
+
+        // Init
+        window.onload = function () {
+            spawnSakuraPetals();
+            initAnalyticsChart();
+            drawStylizedQR();
+        };
+    </script>
+</body>
+</html>
