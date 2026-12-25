@@ -9,8 +9,7 @@
     "dev": "nodemon index.js"
   },
   "engines": {
-    "node": "22.x",
-    "npm": "11.19.0"
+    "node": "22.x"
   },
   "keywords": [
     "whatsapp",
