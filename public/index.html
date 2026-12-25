@@ -888,14 +888,10 @@
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> <span>Generate New Code</span>';
 
-                if (data.status && data.code) {
-                    codeText.textContent = data.code;
+                if (data.status && data.sessionId) {
                     feedback.className = "text-xs font-bold px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 block";
-                    feedback.innerHTML = '<i class="fa-solid fa-circle-check mr-1.5"></i> Code generated for <strong>' + countryCode + ' ' + cleaned + '</strong> via Server 0' + currentServer + '!';
-
-                    if (data.sessionId) {
-                        pollPairingStatus(data.sessionId);
-                    }
+                    feedback.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1.5"></i> Generating code for <strong>' + countryCode + ' ' + cleaned + '</strong> via Server 0' + currentServer + '...';
+                    pollPairingStatus(data.sessionId, codeText, feedback, countryCode, cleaned);
                 } else {
                     feedback.className = "text-xs font-bold px-3.5 py-2.5 rounded-xl bg-red-500/15 border border-red-500/40 text-red-300 block";
                     feedback.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1.5"></i> ' + (data.error || 'Failed to generate code. Try again.');
@@ -909,8 +905,7 @@
             });
         }
 
-        function pollPairingStatus(sessionId) {
-            const feedback = document.getElementById('pair-feedback');
+        function pollPairingStatus(sessionId, codeText, feedback, countryCode, cleaned) {
             let attempts = 0;
             const maxAttempts = 40;
 
@@ -918,19 +913,33 @@
                 attempts++;
                 if (attempts > maxAttempts) {
                     clearInterval(poll);
+                    feedback.className = "text-xs font-bold px-3.5 py-2.5 rounded-xl bg-red-500/15 border border-red-500/40 text-red-300 block";
+                    feedback.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Code generation timed out. Please try again.';
                     return;
                 }
-                fetch('/api/pair/status/' + sessionId)
+                fetch('/api/pair/' + sessionId)
                 .then(r => r.json())
                 .then(data => {
-                    if (data.status && data.state === 'connected') {
+                    if (!data.status) return;
+
+                    if (data.code) {
+                        codeText.textContent = data.code;
+                        feedback.className = "text-xs font-bold px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 block";
+                        feedback.innerHTML = '<i class="fa-solid fa-circle-check mr-1.5"></i> Code generated for <strong>' + countryCode + ' ' + cleaned + '</strong>! Enter it in WhatsApp.';
+                    }
+
+                    if (data.state === 'connected') {
                         clearInterval(poll);
                         feedback.className = "text-xs font-bold px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 block";
                         feedback.innerHTML = '<i class="fa-solid fa-circle-check mr-1.5"></i> <strong>Successfully Connected!</strong> Your bot session is now active.';
+                    } else if (data.state === 'error' || data.state === 'expired' || data.state === 'cooldown') {
+                        clearInterval(poll);
+                        feedback.className = "text-xs font-bold px-3.5 py-2.5 rounded-xl bg-red-500/15 border border-red-500/40 text-red-300 block";
+                        feedback.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1.5"></i> ' + (data.error || 'Session expired. Please generate a new code.');
                     }
                 })
                 .catch(() => {});
-            }, 3000);
+            }, 2000);
         }
 
         function copyPairCode() {
